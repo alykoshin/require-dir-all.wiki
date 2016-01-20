@@ -1,3 +1,3 @@
 Welcome to the require-dir-all wiki!
 
-[config-howto]
+[Config files how-to](config-howto)
