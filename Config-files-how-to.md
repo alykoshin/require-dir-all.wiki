@@ -2,8 +2,9 @@ Note: If you are interesting in solution, not in the problem :) you [may jump di
 
 # Problem definition
 
-If you are not using some config preprocessor like [nconf](https://www.npmjs.com/package/nconf) or [config](https://www.npmjs.com/package/config), most probably you are using .js or .json files.
-At the beginning you may have only one config file:
+If you are not using some config preprocessor like [nconf](https://www.npmjs.com/package/nconf) or [config](https://www.npmjs.com/package/config), most probably you are using `.js` or `.json` files. You may prefer `.js` for flexibility (ability to comment and to transform the values) or `.json` for their strictness.
+
+At the beginning you may have only one config file, like this:
 
 config.json:
 ```json
