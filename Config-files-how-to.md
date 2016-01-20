@@ -97,6 +97,7 @@ httpServer.listen(httpConfig.port);
 
 While files and directories names are follow application object naming conventions, you still need to manually match directory structure and file names to variables inside application.
 
+
 # Solution
 
 With `require-dir-all` you able to read all the `.json` and `.js` config files into single object with just one line:
@@ -105,7 +106,7 @@ With `require-dir-all` you able to read all the `.json` and `.js` config files i
 var config = require('require-dir-all')('config', {recursive: true}); 
 ```
 
-It will read `config` directory into following object:
+It will read `config` directory into following object, with directories and base filenames as its keys:
 ```
 config: {
   "client": {
@@ -132,6 +133,10 @@ You can find working demo example in `demo/config/`.
 
 
 # Notes
+
+## Mixing `.js` and `.json` files
+
+You may freely mix `.js` and `.json` files. The only limitation is that they must have different base names.
 
 ## Files and directories with the same name
 As of latest package version on the moment of writing of this article, if you have subdirectory and single file with the same base names (excluding the exctension), the file content will overwrite the content of subdirectory. I.e. 
