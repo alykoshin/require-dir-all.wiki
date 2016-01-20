@@ -1,4 +1,4 @@
-Note: If you are interesting in solution, not in the problem :) you [may jump directly to the solution](solution).
+Note: If you are interesting in solution, not in the problem :) you may [jump directly to the solution](solution).
 
 # Problem definition
 
