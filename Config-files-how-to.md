@@ -158,3 +158,9 @@ config.json  https.json
 
 `./config/server.json` will hide `./config/server/http.json` and `./config/server/https.json`
 
+## Properties of objects corresponding to subdirectories
+
+The property for the config object corresponding to subdirectory may be set only to an object (i.e.underlying file). As example, it is not possible to have property named `config.server.prop` as `config.server` content is built based on directory. 
+If you need to 
+
+If this behaviour is not appropriate, please add a [feature request](https://github.com/alykoshin/require-dir-all/issues)
