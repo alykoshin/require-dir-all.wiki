@@ -1,6 +1,6 @@
-# Problem definition
+Note: If you are interesting in solution, not in the problem :) you [may jump directly to it](solution).
 
-Note: If you are interesting in solution, you may jump directly to [solution](solution).
+# Problem definition
 
 If you are not using some config preprocessor like [nconf](https://www.npmjs.com/package/nconf) or [config](https://www.npmjs.com/package/config), most probably you are using .js or .json files.
 At the beginning you may have only one config file:
