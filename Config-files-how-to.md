@@ -111,11 +111,11 @@ var config = require('require-dir-all')('config', {recursive: true});
 
 It will read `config` directory into following object, with directories and base filenames as its keys:
 ```
-config: {
+{
   "client": {
     "protocol": "http",
-      "hostname": "localhost",
-      "port": 8080
+    "hostname": "localhost",
+    "port": 8080
   },
   "server": {
     "http": {
@@ -130,6 +130,41 @@ config: {
 }
 ```
 
+By default, index files will be added as properties named 'index' of the object. If you add `server/index.json` with following content:
+```json
+{
+  "name: "Demo Server"
+}
+```
+The resulting object will be as follows:
+```json
+{
+ ...
+  "server": {
+    "index": {
+      "name": "Demo Server"
+    },
+    ...
+  }
+}
+```
+
+You may assign values of `index` files directly to parent object instead of storing it into `index` property by setting option {indexAsParent:true}:
+```js
+var config = require('require-dir-all')('config', {recursive: true, indexAsParent:true}); 
+```
+
+After that your config will have following value:
+```json
+{
+ ...
+  "server": {
+    "name": "Demo Server",
+    ...
+  }
+}
+```
+
 # Demo
 
 You can find working demo example in `demo/config/`. 
@@ -139,27 +174,37 @@ You can find working demo example in `demo/config/`.
 
 ## Mixing `.js` and `.json` files
 
-You may freely mix `.js` and `.json` files. The only limitation is that they must have different base names.
+You may freely mix `.js` and `.json` files. The only limitation is that if they have same base names, the content of .json will be merged over .js.
+```
+$ cat index.js
+// Export object
+module.exports = {
+  prop_js: 'string exported from merge_js_json/index.js',
+  prop: 'string exported from merge_js_json/index.js'
+};
 
-## Files and directories with the same name
-As of latest package version on the moment of writing of this article, if you have subdirectory and single file with the same base names (excluding the exctension), the file content will overwrite the content of subdirectory. I.e. 
-if you have `server/config.json` and `server.json`, `server.json` will won over `server/*`
-Example:
+$ cat index.json 
+{
+  "prop_json": "string exported from merge_js_json/index.json",
+  "prop": "string exported from merge_js_json/index.json"
+}
+```
+Result will be:
 
-```sh
-$ ls -R
-...
-./config:
-config.json  server
-
-./config/server:
-config.json  https.json
+```
+{
+  "prop_js": "string exported from merge_js_json/index.js",
+  "prop": "string exported from merge_js_json/index.json",
+  "prop_json": "string exported from merge_js_json/index.json"
+}
 ```
 
-`./config/server.json` will hide `./config/server/http.json` and `./config/server/https.json`
+## Files and directories with the same name
+As of latest package version on the moment of writing of this article, if you have subdirectory and single file with the same base names (excluding the exctension), the file content will be merged into the content of subdirectory. 
+Example:
+
+<TBD>
 
 ## Properties of objects corresponding to subdirectories
 
-The property for the config object corresponding to subdirectory may be set only to an object (i.e.underlying file). As example, it is not possible to have property named `config.server.prop` as `config.server` content is built based on directory. 
-
-If this behaviour is not appropriate, please add a [feature request](https://github.com/alykoshin/require-dir-all/issues)
+<TBD>
